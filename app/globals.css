@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* All site colours live here. Change one and it changes everywhere. */
+:root {
+  --mint: #dcf2ea; /* page background */
+  --card: #ffffff;
+  --ink: #12302e; /* main text */
+  --soft: #4a6562; /* less important text */
+  --line: #bfddd4; /* borders */
+  --teal: #0b716c; /* buttons and selected items, with white text */
+  --star: #f0ae1f;
+  --down: #b2341f; /* rating went down */
+  --down-bg: #fdeae4;
+  --up: #17713f; /* rating went up */
+  --up-bg: #e2f6e9;
+}
+
+/* This turns the values above into Tailwind classes, such as bg-mint or text-ink. */
+@theme inline {
+  --color-mint: var(--mint);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-teal: var(--teal);
+  --color-star: var(--star);
+  --color-down: var(--down);
+  --color-down-bg: var(--down-bg);
+  --color-up: var(--up);
+  --color-up-bg: var(--up-bg);
+
+  --font-sans: var(--font-mukta), system-ui, sans-serif;
+  --font-heading: var(--font-baloo), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--mint);
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-baloo), system-ui, sans-serif;
+    font-weight: 700;
+  }
+
+  /* A clear outline for people who use the keyboard. */
+  :focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+  }
+}
