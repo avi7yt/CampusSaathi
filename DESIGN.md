@@ -57,6 +57,9 @@ Onest only, in weights 400, 500 and 600. Size and colour make the hierarchy, not
 - **Menu link:** `components/nav-link.tsx`. A haldi line marks the current page.
 - **Input and drop-down:** share `components/field.ts`. `edge` border, ink on hover and focus, 16px text.
 - **Chip:** a link, 44px tall. On the list page it shows how many messes a tap would leave. When on: haldi fill, ink border, and a cross.
+- **Rating chart:** `components/rating-chart.tsx`. Four bars from zero, each with its number. This month is ink, older months are `edge`. A month with fewer than 5 students is a dashed box, never a bar.
+- **Score bars:** ink on `line`, always with the number.
+- **Bottom bar:** WhatsApp and Call stay fixed at the bottom of a mess page below 1024px. Closed messes have none.
 - **Dialog:** rises from the bottom on a phone, centred on a laptop.
 - **Icons:** Lucide drawings in `components/icons.tsx`, 1.5px line, two sizes: `medium` beside labels and `small` inside controls.
 - **Spacing and corners:** steps of 4px. Inner radius is the outer radius minus the padding.

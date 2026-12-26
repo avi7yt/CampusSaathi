@@ -42,3 +42,50 @@ export type MessFilters = {
   maxPrice: number | null;
   sort: "nearest" | "rating" | "price";
 };
+
+/** The four things a student rates from 1 to 5. */
+export type Scores = {
+  taste: number;
+  hygiene: number;
+  quantity: number;
+  value: number;
+};
+
+export type MonthRating = {
+  /** Year and month, such as "2026-12". */
+  month: string;
+  /** Null when fewer than 5 different students rated that month. */
+  rating: number | null;
+};
+
+export type MenuDay = {
+  day: string;
+  /** Null when the mess is closed for that meal. */
+  lunch: string | null;
+  dinner: string | null;
+};
+
+export type Review = {
+  id: string;
+  /** The month the student ate there, such as "2026-12". */
+  month: string;
+  scores: Scores;
+  body: string | null;
+  ownerReply: string | null;
+};
+
+/** Everything the mess page shows. */
+export type MessDetail = MessSummary & {
+  weeklyPrice: number | null;
+  trialPrice: number | null;
+  refundRule: string | null;
+  closedDays: string | null;
+  /** Null when fewer than 5 different students rated in the period. */
+  scores: Scores | null;
+  /** The last 4 months, oldest first. The last one is this month. */
+  months: MonthRating[];
+  /** Monday first. Empty when we do not have the menu. */
+  menu: MenuDay[];
+  /** The newest reviews first. */
+  reviews: Review[];
+};

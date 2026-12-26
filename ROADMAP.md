@@ -215,7 +215,7 @@ Look at my project folder, tell me in a few lines what you found, then do PHASE 
 - [x] Phase 0: Setup
 - [x] Phase 1: Design pieces and made-up data
 - [ ] Phase 2: Home and mess list (built, except the "saved" filter)
-- [ ] Phase 3: Mess page
+- [ ] Phase 3: Mess page (built, waiting for your check)
 - [ ] Phase 4: Review form with checks, still not saving to a database
 - [ ] Phase 5: Supabase
 - [ ] Phase 6: Google login and account

@@ -1,5 +1,7 @@
+import { cache } from "react";
+import { getSampleDetail } from "./sample-details";
 import { sampleMesses } from "./sample-messes";
-import type { MessFilters, MessSummary } from "./types";
+import type { MessDetail, MessFilters, MessSummary } from "./types";
 
 // Pages read messes only through this file. In Phase 5 we change the inside
 // of these functions to use Supabase, and the pages stay the same.
@@ -61,6 +63,17 @@ export async function getMesses(
     messes: found.filter((mess) => !sponsored.includes(mess)),
   };
 }
+
+/**
+ * Everything about one mess, or null if the link is wrong. "cache" means the
+ * page and its title share one lookup.
+ */
+export const getMess = cache(
+  async (slug: string): Promise<MessDetail | null> => {
+    const mess = sampleMesses.find((sample) => sample.slug === slug);
+    return mess ? { ...mess, ...getSampleDetail(slug) } : null;
+  },
+);
 
 /** How many messes match, for the number on each filter. */
 export async function countMesses(filters: MessFilters): Promise<number> {

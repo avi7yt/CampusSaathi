@@ -5,11 +5,18 @@ type MessPhotoProps = {
   mess: MessSummary;
   /** How wide the photo is on each screen, so phones load a small file. */
   sizes: string;
+  /** The big photo of a page, which loads first. */
+  isMain?: boolean;
   className?: string;
 };
 
 /** The photo of a mess, or a drawn thali until there is one. */
-export function MessPhoto({ mess, sizes, className = "" }: MessPhotoProps) {
+export function MessPhoto({
+  mess,
+  sizes,
+  isMain = false,
+  className = "",
+}: MessPhotoProps) {
   return (
     <div className={`relative overflow-hidden bg-wash ${className}`}>
       {mess.photo ? (
@@ -18,6 +25,7 @@ export function MessPhoto({ mess, sizes, className = "" }: MessPhotoProps) {
           alt={mess.photo.alt}
           fill
           sizes={sizes}
+          preload={isMain}
           className={`object-cover ${
             mess.status === "closed" ? "grayscale" : ""
           }`}
