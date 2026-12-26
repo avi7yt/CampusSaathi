@@ -24,6 +24,10 @@ export function Header() {
           <NavLink href="/messes" className="hidden sm:flex">
             All messes
           </NavLink>
+          <NavLink href="/account" className="flex">
+            <Icon name="account" className="sm:hidden" />
+            <span className="max-sm:sr-only">Account</span>
+          </NavLink>
           <Link href="/review" className={buttonClass()}>
             <span>
               Rate<span className="max-sm:sr-only"> your mess</span>

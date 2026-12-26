@@ -1,17 +1,12 @@
 import { createClient } from "@supabase/supabase-js";
-
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+import { supabaseKey, supabaseUrl } from "./keys";
 
 /**
  * Reads what every visitor may see, and knows nothing about who is logged in.
- * Phase 6 adds another client for logged-in students.
+ * For logged-in students, use server.ts.
  */
 export function createPublicClient() {
-  if (!url || !key) {
-    throw new Error("Add the two Supabase values to .env.local");
-  }
-  return createClient(url, key, {
+  return createClient(supabaseUrl(), supabaseKey(), {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }

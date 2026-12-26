@@ -71,6 +71,12 @@ export async function getMesses(
  */
 export const getMess = cache(fetchMess);
 
+/** Chosen messes, in the same order as the slugs. */
+export async function getMessesBySlug(slugs: string[]) {
+  const messes = await loadMesses();
+  return slugs.flatMap((slug) => messes.find((m) => m.slug === slug) ?? []);
+}
+
 /** Every mess a student can choose in the review form, in A to Z order. */
 export async function getMessChoices() {
   return (await loadMesses())

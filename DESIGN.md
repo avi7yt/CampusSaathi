@@ -62,6 +62,7 @@ Onest only, in weights 400, 500 and 600. Size and colour make the hierarchy, not
 - **Bottom bar:** WhatsApp and Call stay fixed at the bottom of a mess page below 1024px. Closed messes have none.
 - **Choice:** `components/choice.tsx`, a radio button drawn as a box at least 48px tall. When picked: haldi fill, thick ink border and heavier text.
 - **Form error:** red words under the field that say what to do. The first one gets the focus.
+- **Form button:** `components/submit-button.tsx`. Turns grey and says what is happening, such as "Deleting". Deleting is never red, because red is only for ratings.
 - **Dialog:** rises from the bottom on a phone, centred on a laptop.
 - **Icons:** Lucide drawings in `components/icons.tsx`, 1.5px line, two sizes: `medium` beside labels and `small` inside controls.
 - **Spacing and corners:** steps of 4px. Inner radius is the outer radius minus the padding.

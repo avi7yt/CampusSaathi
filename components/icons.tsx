@@ -93,6 +93,13 @@ const shapes = {
       <path d="M19 12H5" />
     </>
   ),
+  account: (
+    <>
+      <path d="M18 20a6 6 0 0 0-12 0" />
+      <circle cx="12" cy="10" r="4" />
+      <circle cx="12" cy="12" r="10" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof shapes;
