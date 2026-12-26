@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { photoCredits } from "@/lib/photo-credits";
 import { Logo } from "./logo";
+import { TextLink, textLinkClass } from "./text-link";
 
 const links = [
   { href: "/messes", label: "All messes" },
@@ -12,7 +12,7 @@ export function Footer() {
   const { college } = siteConfig;
 
   return (
-    <footer className="bg-ink text-white selection:text-ink">
+    <footer className="bg-ink text-white [--focus:var(--haldi)]">
       <div className="mx-auto max-w-6xl px-4 py-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div className="flex max-w-md flex-col gap-3">
@@ -25,12 +25,7 @@ export function Footer() {
             <ul className="flex flex-wrap gap-x-6">
               {links.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-haldi"
-                  >
-                    {link.label}
-                  </Link>
+                  <TextLink href={link.href}>{link.label}</TextLink>
                 </li>
               ))}
             </ul>
@@ -40,18 +35,15 @@ export function Footer() {
         <div className="mt-6 border-t border-white/20 pt-4 text-white/75">
           <p>Every mess and rating on this site is made up for testing.</p>
           <details>
-            <summary className="flex min-h-11 w-fit cursor-pointer items-center underline underline-offset-4 focus-visible:outline-haldi">
+            <summary className={`${textLinkClass} cursor-pointer`}>
               Photo credits
             </summary>
             <ul className="grid gap-x-6 pt-1 sm:grid-cols-2 lg:grid-cols-3">
               {photoCredits.map((credit) => (
                 <li key={credit.href}>
-                  <a
-                    href={credit.href}
-                    className="flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-haldi"
-                  >
+                  <TextLink href={credit.href}>
                     {credit.what} by {credit.by}, {credit.licence}
-                  </a>
+                  </TextLink>
                 </li>
               ))}
             </ul>

@@ -55,7 +55,7 @@ export default async function Home() {
     <>
       <CategoryTabs />
 
-      <section className="overflow-hidden bg-haldi">
+      <section className="overflow-clip bg-haldi">
         <div className="mx-auto grid max-w-6xl grid-cols-1 px-4 lg:min-h-[31rem] lg:grid-cols-[1.1fr_1fr] lg:gap-10">
           <div className="relative z-10 flex min-w-0 flex-col gap-5 pt-9 lg:justify-center lg:py-14">
             <h1 className="max-w-[13ch] text-[2.5rem] leading-[1.05] tracking-[-0.02em] sm:text-6xl sm:tracking-[-0.03em]">
@@ -146,9 +146,12 @@ export default async function Home() {
           <h2 id="near" className={heading}>
             Nearest to {college.shortName}
           </h2>
-          <Link href="/messes" className={buttonClass("secondary")}>
+          <Link href="/messes" className={`${buttonClass("secondary")} group`}>
             See all messes
-            <Icon name="arrow" />
+            <Icon
+              name="arrow"
+              className="transition-transform group-hover:translate-x-0.5"
+            />
           </Link>
         </div>
         <ul className="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">

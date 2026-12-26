@@ -4,6 +4,7 @@ import { buttonClass } from "./button";
 import { Dialog } from "./dialog";
 import { Icon } from "./icons";
 import { Logo } from "./logo";
+import { NavLink } from "./nav-link";
 
 export function Header() {
   const { college } = siteConfig;
@@ -21,12 +22,9 @@ export function Header() {
         </p>
 
         <nav aria-label="Main" className="ml-auto flex shrink-0 items-center gap-2 whitespace-nowrap">
-          <Link
-            href="/messes"
-            className="hidden min-h-11 items-center rounded-xl px-3 font-medium transition-colors hover:bg-wash sm:flex"
-          >
+          <NavLink href="/messes" className="hidden sm:flex">
             All messes
-          </Link>
+          </NavLink>
           {/* Phase 4 turns this into a link to /review. */}
           <Dialog
             trigger={

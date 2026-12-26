@@ -5,8 +5,9 @@ import { buttonClass } from "@/components/button";
 import { Chip } from "@/components/chip";
 import { MessCard } from "@/components/mess-card";
 import { SearchForm } from "@/components/search-form";
+import { TextLink } from "@/components/text-link";
 import { siteConfig } from "@/lib/config";
-import { getMesses } from "@/lib/data/messes";
+import { countMesses, getMesses } from "@/lib/data/messes";
 import type { MessFilters } from "@/lib/data/types";
 import { messesHref, priceSteps, readFilters } from "@/lib/filters";
 
@@ -32,28 +33,35 @@ export default async function MessesPage({
     messesHref(changes, filters);
   const hasFilters = change({ sort: "nearest" }) !== "/messes";
 
-  const chips = [
-    {
-      label: "Pure veg",
-      selected: filters.food === "veg",
-      href: change({ food: filters.food === "veg" ? null : "veg" }),
-    },
-    {
-      label: "Non-veg available",
-      selected: filters.food === "nonveg",
-      href: change({ food: filters.food === "nonveg" ? null : "nonveg" }),
-    },
-    {
-      label: "Tiffin delivery",
-      selected: filters.tiffin,
-      href: change({ tiffin: !filters.tiffin }),
-    },
-    {
-      label: "Under 1 km",
-      selected: filters.near,
-      href: change({ near: !filters.near }),
-    },
-  ];
+  const chips = await Promise.all(
+    [
+      {
+        label: "Pure veg",
+        selected: filters.food === "veg",
+        changes: { food: filters.food === "veg" ? null : "veg" } as const,
+      },
+      {
+        label: "Non-veg",
+        selected: filters.food === "nonveg",
+        changes: { food: filters.food === "nonveg" ? null : "nonveg" } as const,
+      },
+      {
+        label: "Tiffin delivery",
+        selected: filters.tiffin,
+        changes: { tiffin: !filters.tiffin },
+      },
+      {
+        label: "Under 1 km",
+        selected: filters.near,
+        changes: { near: !filters.near },
+      },
+    ].map(async ({ label, selected, changes }) => ({
+      label,
+      selected,
+      href: change(changes),
+      count: await countMesses({ ...filters, ...changes }),
+    })),
+  );
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-16">
@@ -66,7 +74,7 @@ export default async function MessesPage({
         </div>
       </div>
 
-      <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mt-5 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <ul
           aria-label="Filters"
           className="rail -mx-4 gap-2 px-4 py-1 lg:mx-0 lg:px-0"
@@ -109,12 +117,7 @@ export default async function MessesPage({
           {filters.query && ` for “${filters.query}”`}
         </p>
         {hasFilters && all.length > 0 && (
-          <Link
-            href="/messes"
-            className="flex min-h-11 items-center font-medium underline underline-offset-4"
-          >
-            Clear filters
-          </Link>
+          <TextLink href="/messes">Clear filters</TextLink>
         )}
       </div>
 

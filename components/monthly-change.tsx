@@ -37,7 +37,7 @@ export function MonthlyChange({
 
   return (
     <p className={`flex items-center gap-2 tabular-nums ${color} ${className}`}>
-      <Icon name={change.direction} className="size-4" />
+      <Icon name={change.direction} size="small" />
       <span>
         <span className="font-semibold">
           {word}

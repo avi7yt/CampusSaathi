@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
+import { fieldClass } from "./field";
 import { Icon } from "./icons";
 
 type AddressSelectProps = {
@@ -28,7 +29,7 @@ export function AddressSelect({ label, value, options }: AddressSelectProps) {
             startTransition(() => router.push(next.href, { scroll: false }));
           }
         }}
-        className="min-h-11 min-w-0 appearance-none rounded-xl border border-line bg-surface pr-10 pl-4 font-medium transition-colors hover:border-ink max-sm:w-full"
+        className={`${fieldClass} min-h-11 rounded-xl min-w-0 cursor-pointer appearance-none pr-10 pl-4 font-medium max-sm:w-full`}
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
@@ -37,8 +38,9 @@ export function AddressSelect({ label, value, options }: AddressSelectProps) {
         ))}
       </select>
       <Icon
-        name="chevron"
-        className="pointer-events-none absolute right-3 size-4"
+        name={isPending ? "loading" : "chevron"}
+        size="small"
+        className={`pointer-events-none absolute right-3 ${isPending ? "motion-safe:animate-spin" : ""}`}
       />
     </label>
   );

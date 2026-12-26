@@ -62,6 +62,11 @@ export async function getMesses(
   };
 }
 
+/** How many messes match, for the number on each filter. */
+export async function countMesses(filters: MessFilters): Promise<number> {
+  return sampleMesses.filter((mess) => matches(mess, filters)).length;
+}
+
 /** The messes whose food changed the most this month, biggest change first. */
 export async function getMonthlyMovers() {
   const movers = (direction: "up" | "down") =>

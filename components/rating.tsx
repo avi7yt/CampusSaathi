@@ -1,3 +1,5 @@
+import { Icon } from "./icons";
+
 type RatingProps = { rating: number | null; reviewCount: number };
 
 /** The rating in a coloured box, or "New" when fewer than 5 students rated. */
@@ -21,13 +23,7 @@ export function Rating({ rating, reviewCount }: RatingProps) {
       >
         {rating.toFixed(1)}
         <span className="sr-only"> out of 5</span>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 20 20"
-          className="size-4 shrink-0 fill-current"
-        >
-          <path d="m10 1.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z" />
-        </svg>
+        <Icon name="star" size="small" isFilled />
       </span>
       <span className="text-soft">{reviews}</span>
     </p>

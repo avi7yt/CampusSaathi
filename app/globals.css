@@ -6,9 +6,12 @@
   --wash: #f6f5f1; /* quiet grey areas, such as empty photos */
   --ink: #1d1a14; /* main text and main buttons */
   --soft: #5f5a4f; /* less important text */
-  --line: #e5e2d9; /* borders */
+  --line: #e5e2d9; /* thin lines between things you only read */
+  --edge: #8c8677; /* borders of things you tap or type in, easy to see in sunlight */
   --haldi: #ffc629; /* the brand yellow, always with ink text on it */
   --haldi-soft: #fff3cf;
+  --ink-hover: #3b362b; /* main button under the mouse */
+  --focus: var(--ink); /* keyboard outline; the dark footer changes it to yellow */
   --good: #1a7a3c; /* rating of 4 or more, with white text */
   --okay: #7a6400; /* rating of 3 to 3.9, with white text */
   --down: #b3261e; /* rating went down, or is under 3 */
@@ -24,8 +27,10 @@
   --color-ink: var(--ink);
   --color-soft: var(--soft);
   --color-line: var(--line);
+  --color-edge: var(--edge);
   --color-haldi: var(--haldi);
   --color-haldi-soft: var(--haldi-soft);
+  --color-ink-hover: var(--ink-hover);
   --color-good: var(--good);
   --color-okay: var(--okay);
   --color-down: var(--down);
@@ -42,6 +47,7 @@
 
 @layer base {
   html {
+    color-scheme: light;
     accent-color: var(--ink);
     -webkit-tap-highlight-color: transparent;
   }
@@ -72,8 +78,27 @@
 
   /* A clear outline for people who use the keyboard. */
   :focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--focus);
     outline-offset: 2px;
+  }
+}
+
+/* The cross that browsers put in a search box, redrawn to match our icons and
+   made big enough to tap. */
+@utility search-clear {
+  /* Takes no space while the box is empty. */
+  &:placeholder-shown::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  &::-webkit-search-cancel-button {
+    appearance: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    cursor: pointer;
+    background: var(--soft);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+      center / 1.25rem no-repeat;
   }
 }
 
