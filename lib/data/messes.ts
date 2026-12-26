@@ -1,10 +1,12 @@
 import { cache } from "react";
-import { getSampleDetail } from "./sample-details";
-import { sampleMesses } from "./sample-messes";
-import type { MessDetail, MessFilters, MessSummary } from "./types";
+import { canBeSponsored } from "../ratings";
+import { fetchMess, fetchMesses } from "./database";
+import type { MessFilters, MessSummary } from "./types";
 
-// Pages read messes only through this file. In Phase 5 we change the inside
-// of these functions to use Supabase, and the pages stay the same.
+// Pages read messes only through this file.
+
+/** All messes, read once for each page view. */
+const loadMesses = cache(fetchMesses);
 
 /** Full and closed messes always go to the end. */
 const openFirst = (a: MessSummary, b: MessSummary) =>
@@ -41,7 +43,7 @@ function matches(mess: MessSummary, filters: MessFilters) {
 export async function getMesses(
   filters: MessFilters,
 ): Promise<{ sponsored: MessSummary[]; messes: MessSummary[] }> {
-  const found = sampleMesses
+  const found = (await loadMesses())
     .filter((mess) => matches(mess, filters))
     .sort((a, b) => openFirst(a, b) || sorters[filters.sort](a, b));
 
@@ -53,8 +55,7 @@ export async function getMesses(
       (mess) =>
         mess.isSponsored &&
         mess.status === "active" &&
-        mess.rating !== null &&
-        mess.rating >= 3.5,
+        canBeSponsored(mess.rating),
     )
     .slice(0, 2);
 
@@ -68,22 +69,25 @@ export async function getMesses(
  * Everything about one mess, or null if the link is wrong. "cache" means the
  * page and its title share one lookup.
  */
-export const getMess = cache(
-  async (slug: string): Promise<MessDetail | null> => {
-    const mess = sampleMesses.find((sample) => sample.slug === slug);
-    return mess ? { ...mess, ...getSampleDetail(slug) } : null;
-  },
-);
+export const getMess = cache(fetchMess);
+
+/** Every mess a student can choose in the review form, in A to Z order. */
+export async function getMessChoices() {
+  return (await loadMesses())
+    .map(({ slug, name }) => ({ slug, name }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
 
 /** How many messes match, for the number on each filter. */
 export async function countMesses(filters: MessFilters): Promise<number> {
-  return sampleMesses.filter((mess) => matches(mess, filters)).length;
+  return (await loadMesses()).filter((mess) => matches(mess, filters)).length;
 }
 
 /** The messes whose food changed the most this month, biggest change first. */
 export async function getMonthlyMovers() {
+  const messes = await loadMesses();
   const movers = (direction: "up" | "down") =>
-    sampleMesses
+    messes
       .filter(
         (mess) =>
           mess.status !== "closed" && mess.monthlyChange?.direction === direction,

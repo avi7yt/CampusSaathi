@@ -11,6 +11,10 @@ import { getMesses, getMonthlyMovers } from "@/lib/data/messes";
 import type { MessSummary } from "@/lib/data/types";
 import { messesHref, noFilters } from "@/lib/filters";
 
+// This page is the same for everyone, so we keep a ready copy and make a new
+// one at most every 5 minutes.
+export const revalidate = 300;
+
 const dishes = [
   { name: "Thali", photo: "thali" },
   { name: "Paratha", photo: "paratha" },

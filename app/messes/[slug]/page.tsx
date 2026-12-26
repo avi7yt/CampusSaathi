@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { buttonClass } from "@/components/button";
 import { FoodMark } from "@/components/food-mark";
 import { Icon } from "@/components/icons";
 import {
@@ -158,7 +160,13 @@ export default async function MessPage({ params }: Props) {
                 No reviews yet. If you ate here, you can be the first.
               </p>
             )}
-            <div className="mt-2">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <Link
+                href={`/review?mess=${mess.slug}`}
+                className={buttonClass("secondary")}
+              >
+                Rate this mess
+              </Link>
               <TextLink href="/#ratings">How ratings stay honest</TextLink>
             </div>
           </Section>

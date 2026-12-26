@@ -10,8 +10,17 @@ export function monthsAgo(count: number, now = new Date()) {
   );
   const get = (type: string) =>
     Number(parts.find((part) => part.type === type)?.value);
+  return monthBefore(
+    `${get("year")}-${String(get("month")).padStart(2, "0")}`,
+    count,
+  );
+}
+
+/** The month "count" months before this one. January goes back to December. */
+export function monthBefore(month: string, count: number) {
+  const [year, number] = month.split("-").map(Number);
   // The Date constructor handles January minus 1 for us.
-  return new Date(Date.UTC(get("year"), get("month") - 1 - count, 1))
+  return new Date(Date.UTC(year, number - 1 - count, 1))
     .toISOString()
     .slice(0, 7);
 }

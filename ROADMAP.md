@@ -216,8 +216,8 @@ Look at my project folder, tell me in a few lines what you found, then do PHASE 
 - [x] Phase 1: Design pieces and made-up data
 - [ ] Phase 2: Home and mess list (built, except the "saved" filter)
 - [ ] Phase 3: Mess page (built, waiting for your check)
-- [ ] Phase 4: Review form with checks, still not saving to a database
-- [ ] Phase 5: Supabase
+- [ ] Phase 4: Review form with checks, still not saving to a database (built, waiting for your check)
+- [ ] Phase 5: Supabase (built and connected, waiting for your check)
 - [ ] Phase 6: Google login and account
 - [ ] Phase 7: Real reviews, proof upload, saved messes, contact buttons and price reports
 - [ ] Phase 8: Admin panel
@@ -225,3 +225,5 @@ Look at my project folder, tell me in a few lines what you found, then do PHASE 
 - [ ] Phase 10: Launch
 
 Design change, 26 December 2026: the colours and fonts in the DESIGN section above were replaced. Follow DESIGN.md instead. The other design rules still apply.
+
+Database change, 26 December 2026: `messes` has two extra columns. `known_dishes` is for the cards and the dish search, and `photo_alt` says what is in the photo for people who cannot see it.

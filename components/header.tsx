@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { buttonClass } from "./button";
-import { Dialog } from "./dialog";
 import { Icon } from "./icons";
 import { Logo } from "./logo";
 import { NavLink } from "./nav-link";
@@ -25,21 +24,11 @@ export function Header() {
           <NavLink href="/messes" className="hidden sm:flex">
             All messes
           </NavLink>
-          {/* Phase 4 turns this into a link to /review. */}
-          <Dialog
-            trigger={
-              <span>
-                Rate<span className="max-sm:sr-only"> your mess</span>
-              </span>
-            }
-            triggerClassName={buttonClass()}
-            title="Rating opens soon"
-          >
-            <p>
-              We are still building the review form. Soon you will be able to
-              rate taste, hygiene, quantity and value for the mess you paid for.
-            </p>
-          </Dialog>
+          <Link href="/review" className={buttonClass()}>
+            <span>
+              Rate<span className="max-sm:sr-only"> your mess</span>
+            </span>
+          </Link>
         </nav>
       </div>
     </header>

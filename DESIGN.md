@@ -60,6 +60,8 @@ Onest only, in weights 400, 500 and 600. Size and colour make the hierarchy, not
 - **Rating chart:** `components/rating-chart.tsx`. Four bars from zero, each with its number. This month is ink, older months are `edge`. A month with fewer than 5 students is a dashed box, never a bar.
 - **Score bars:** ink on `line`, always with the number.
 - **Bottom bar:** WhatsApp and Call stay fixed at the bottom of a mess page below 1024px. Closed messes have none.
+- **Choice:** `components/choice.tsx`, a radio button drawn as a box at least 48px tall. When picked: haldi fill, thick ink border and heavier text.
+- **Form error:** red words under the field that say what to do. The first one gets the focus.
 - **Dialog:** rises from the bottom on a phone, centred on a laptop.
 - **Icons:** Lucide drawings in `components/icons.tsx`, 1.5px line, two sizes: `medium` beside labels and `small` inside controls.
 - **Spacing and corners:** steps of 4px. Inner radius is the outer radius minus the padding.
