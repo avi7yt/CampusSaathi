@@ -7,6 +7,9 @@ export const maxReviewLength = 400;
 export const maxProofBytes = 5 * 1024 * 1024;
 export const proofTypes = ["image/jpeg", "image/png", "image/webp"];
 
+export const alreadyRated =
+  "You already rated this mess this week. You can rate it again from Monday";
+
 export type ReviewField =
   | "mess"
   | "month"

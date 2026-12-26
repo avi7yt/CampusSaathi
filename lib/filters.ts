@@ -7,6 +7,7 @@ export const noFilters: MessFilters = {
   food: null,
   tiffin: false,
   near: false,
+  saved: false,
   maxPrice: null,
   sort: "nearest",
 };
@@ -30,6 +31,7 @@ export function readFilters(params: SearchParams): MessFilters {
     food: food === "veg" || food === "nonveg" ? food : null,
     tiffin: get("tiffin") === "1",
     near: get("near") === "1",
+    saved: get("saved") === "1",
     maxPrice: priceSteps.includes(maxPrice) ? maxPrice : null,
     sort: sort === "rating" || sort === "price" ? sort : "nearest",
   };
@@ -43,6 +45,7 @@ export function messesHref(changes: Partial<MessFilters>, from = noFilters) {
   if (filters.food) params.set("food", filters.food);
   if (filters.tiffin) params.set("tiffin", "1");
   if (filters.near) params.set("near", "1");
+  if (filters.saved) params.set("saved", "1");
   if (filters.maxPrice) params.set("max", String(filters.maxPrice));
   if (filters.sort !== "nearest") params.set("sort", filters.sort);
 

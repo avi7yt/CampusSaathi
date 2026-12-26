@@ -2,7 +2,9 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { deleteAllProofs } from "@/lib/data/proofs";
 import { safePath } from "@/lib/safe-path";
+import { getStudent } from "@/lib/student";
 import { createStudentClient } from "@/lib/supabase/server";
 
 /** Opens Google. Google then sends the student to /auth/callback. */
@@ -44,6 +46,12 @@ export async function logOut() {
 
 /** Deletes the account of the person who is logged in, and nobody else's. */
 export async function deleteAccount() {
+  // The photos first. If something fails after that, the student can try again,
+  // and no payment photo is left behind without an owner.
+  const student = await getStudent();
+  if (!student) redirect("/login");
+  await deleteAllProofs(student.id);
+
   const supabase = await createStudentClient();
   const { error } = await supabase.rpc("delete_my_account");
   if (error) throw error;

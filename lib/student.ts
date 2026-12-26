@@ -26,9 +26,13 @@ export const getStudent = cache(async () => {
   };
 });
 
+/** The login page, which then opens this page. */
+export const loginHref = (path: string) =>
+  `/login?next=${encodeURIComponent(path)}`;
+
 /** For pages that need an account. Sends other people to log in first. */
 export async function requireStudent(path: string) {
   const student = await getStudent();
-  if (!student?.isAdult) redirect(`/login?next=${encodeURIComponent(path)}`);
+  if (!student?.isAdult) redirect(loginHref(path));
   return student;
 }

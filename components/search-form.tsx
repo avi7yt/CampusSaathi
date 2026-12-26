@@ -36,6 +36,7 @@ export function SearchForm({ filters }: SearchFormProps) {
       {filters?.food && <input type="hidden" name="food" value={filters.food} />}
       {filters?.tiffin && <input type="hidden" name="tiffin" value="1" />}
       {filters?.near && <input type="hidden" name="near" value="1" />}
+      {filters?.saved && <input type="hidden" name="saved" value="1" />}
       {filters?.maxPrice && (
         <input type="hidden" name="max" value={filters.maxPrice} />
       )}

@@ -6,6 +6,7 @@ type ChoiceProps = {
   children: ReactNode;
   /** The id of the error text, while there is one. */
   errorId?: string;
+  defaultChecked?: boolean;
   className?: string;
 };
 
@@ -19,6 +20,7 @@ export function Choice({
   value,
   children,
   errorId,
+  defaultChecked,
   className = "",
 }: ChoiceProps) {
   return (
@@ -30,6 +32,7 @@ export function Choice({
         name={name}
         value={value}
         required
+        defaultChecked={defaultChecked}
         aria-describedby={errorId}
         className="sr-only"
       />

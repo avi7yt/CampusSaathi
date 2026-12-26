@@ -39,6 +39,8 @@ export type MessFilters = {
   tiffin: boolean;
   /** Under 1 km from the college. */
   near: boolean;
+  /** Only messes the logged-in student saved. */
+  saved: boolean;
   maxPrice: number | null;
   sort: "nearest" | "rating" | "price";
 };

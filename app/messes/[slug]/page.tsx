@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { buttonClass } from "@/components/button";
 import { FoodMark } from "@/components/food-mark";
 import { Icon } from "@/components/icons";
 import {
+  ContactAfterLogin,
   ContactButtons,
   PriceReport,
   SaveButton,
@@ -19,9 +20,12 @@ import { ScoreBars } from "@/components/score-bars";
 import { TextLink } from "@/components/text-link";
 import { WeeklyMenu } from "@/components/weekly-menu";
 import { siteConfig } from "@/lib/config";
+import { isChannel } from "@/lib/contact";
+import { getSavedSlugs } from "@/lib/data/account";
 import { getMess } from "@/lib/data/messes";
 import type { MessDetail } from "@/lib/data/types";
 import { formatMonth } from "@/lib/months";
+import { getStudent } from "@/lib/student";
 
 type Props = PageProps<"/messes/[slug]">;
 
@@ -35,9 +39,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function MessPage({ params }: Props) {
+export default async function MessPage({ params, searchParams }: Props) {
   const mess = await getMess((await params).slug);
   if (!mess) notFound();
+  // Set when a student tapped WhatsApp or Call and had to log in first.
+  const { contact } = await searchParams;
 
   const isClosed = mess.status === "closed";
   const lastReview = mess.reviews[0];
@@ -101,9 +107,14 @@ export default async function MessPage({ params }: Props) {
             {!isClosed && (
               <div className="mt-5 flex flex-col gap-2">
                 <div className="max-lg:hidden">
-                  <ContactButtons messName={mess.name} />
+                  <ContactButtons slug={mess.slug} messName={mess.name} />
                 </div>
-                <SaveButton />
+                {/* The page does not wait for this. */}
+                <Suspense
+                  fallback={<SaveButton slug={mess.slug} isSaved={null} />}
+                >
+                  <SavedState slug={mess.slug} />
+                </Suspense>
               </div>
             )}
           </div>
@@ -180,12 +191,26 @@ export default async function MessPage({ params }: Props) {
           className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface p-3 lg:hidden"
         >
           <div className="mx-auto max-w-md">
-            <ContactButtons messName={mess.name} />
+            <ContactButtons slug={mess.slug} messName={mess.name} />
           </div>
         </div>
       )}
+      {!isClosed && isChannel(contact) && (
+        <ContactAfterLogin
+          slug={mess.slug}
+          messName={mess.name}
+          channel={contact}
+        />
+      )}
     </div>
   );
+}
+
+/** The Save button, once we know if this student saved the mess. */
+async function SavedState({ slug }: { slug: string }) {
+  const student = await getStudent();
+  const saved = student?.isAdult ? await getSavedSlugs() : [];
+  return <SaveButton slug={slug} isSaved={saved.includes(slug)} />;
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -261,11 +286,9 @@ function Prices({ mess }: { mess: MessDetail }) {
           </div>
         ))}
       </dl>
-      {mess.priceConfirmed && (
-        <div className="mt-2">
-          <PriceReport />
-        </div>
-      )}
+      <div className="mt-2">
+        <PriceReport slug={mess.slug} isOpen={mess.priceConfirmed} />
+      </div>
     </>
   );
 }

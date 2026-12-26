@@ -7,9 +7,11 @@ import { MessCard } from "@/components/mess-card";
 import { SearchForm } from "@/components/search-form";
 import { TextLink } from "@/components/text-link";
 import { siteConfig } from "@/lib/config";
+import { getSavedSlugs } from "@/lib/data/account";
 import { countMesses, getMesses } from "@/lib/data/messes";
 import type { MessFilters } from "@/lib/data/types";
 import { messesHref, priceSteps, readFilters } from "@/lib/filters";
+import { getStudent, requireStudent } from "@/lib/student";
 
 export const metadata: Metadata = {
   title: `Messes near ${siteConfig.college.shortName}`,
@@ -25,7 +27,11 @@ export default async function MessesPage({
   searchParams,
 }: PageProps<"/messes">) {
   const filters = readFilters(await searchParams);
-  const { sponsored, messes } = await getMesses(filters);
+  const student = filters.saved
+    ? await requireStudent(messesHref({}, filters))
+    : await getStudent();
+  const saved = student?.isAdult ? await getSavedSlugs() : [];
+  const { sponsored, messes } = await getMesses(filters, saved);
   const all = [...sponsored, ...messes];
 
   /** The same list with one thing changed. */
@@ -55,11 +61,20 @@ export default async function MessesPage({
         selected: filters.near,
         changes: { near: !filters.near },
       },
+      {
+        label: "Saved",
+        selected: filters.saved,
+        changes: { saved: !filters.saved },
+      },
     ].map(async ({ label, selected, changes }) => ({
       label,
       selected,
       href: change(changes),
-      count: await countMesses({ ...filters, ...changes }),
+      // Without a login we do not know what they saved.
+      count:
+        label === "Saved" && !student?.isAdult
+          ? undefined
+          : await countMesses({ ...filters, ...changes }, saved),
     })),
   );
 
@@ -131,8 +146,16 @@ export default async function MessesPage({
         </ul>
       ) : (
         <div className="mt-6 flex flex-col items-start gap-3 rounded-3xl bg-haldi-soft p-8">
-          <h2 className="text-2xl">No mess matches this</h2>
-          <p>Try another dish, or remove the filters to see every mess.</p>
+          <h2 className="text-2xl">
+            {filters.saved && saved.length === 0
+              ? "You have no saved messes yet"
+              : "No mess matches this"}
+          </h2>
+          <p>
+            {filters.saved && saved.length === 0
+              ? "Open a mess you like and tap “Save this mess”. It will wait for you here."
+              : "Try another dish, or remove the filters to see every mess."}
+          </p>
           <Link href="/messes" className={`${buttonClass()} mt-2`}>
             Clear filters
           </Link>

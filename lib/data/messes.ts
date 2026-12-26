@@ -25,7 +25,7 @@ const sorters = {
   (a: MessSummary, b: MessSummary) => number
 >;
 
-function matches(mess: MessSummary, filters: MessFilters) {
+function matches(mess: MessSummary, filters: MessFilters, saved: string[]) {
   const query = filters.query.toLowerCase();
   const text = [mess.name, ...mess.dishes].join("\n").toLowerCase();
 
@@ -34,17 +34,22 @@ function matches(mess: MessSummary, filters: MessFilters) {
     (filters.food === null || mess.isVegOnly === (filters.food === "veg")) &&
     (!filters.tiffin || mess.hasTiffin) &&
     (!filters.near || mess.distanceKm < 1) &&
+    (!filters.saved || saved.includes(mess.slug)) &&
     (filters.maxPrice === null ||
       (mess.priceConfirmed && mess.monthlyPrice <= filters.maxPrice))
   );
 }
 
-/** Messes that match the filters, in the order the student chose. */
+/**
+ * Messes that match the filters, in the order the student chose. "saved" is the
+ * list of messes this student saved.
+ */
 export async function getMesses(
   filters: MessFilters,
+  saved: string[] = [],
 ): Promise<{ sponsored: MessSummary[]; messes: MessSummary[] }> {
   const found = (await loadMesses())
-    .filter((mess) => matches(mess, filters))
+    .filter((mess) => matches(mess, filters, saved))
     .sort((a, b) => openFirst(a, b) || sorters[filters.sort](a, b));
 
   // At most 2 Sponsored messes, only if they are open, have enough reviews and
@@ -85,8 +90,12 @@ export async function getMessChoices() {
 }
 
 /** How many messes match, for the number on each filter. */
-export async function countMesses(filters: MessFilters): Promise<number> {
-  return (await loadMesses()).filter((mess) => matches(mess, filters)).length;
+export async function countMesses(
+  filters: MessFilters,
+  saved: string[] = [],
+): Promise<number> {
+  return (await loadMesses()).filter((mess) => matches(mess, filters, saved))
+    .length;
 }
 
 /** The messes whose food changed the most this month, biggest change first. */

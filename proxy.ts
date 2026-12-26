@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { loginCookies, supabaseKey, supabaseUrl } from "@/lib/supabase/keys";
 
 /**
- * Runs before the pages that need login. A login pass lasts about an hour, and
+ * Runs before the pages that care who is logged in. A login pass lasts about an hour, and
  * this swaps an old one for a new one, so students stay logged in. It does not
  * decide who may see a page. Each page checks that itself.
  */
@@ -33,4 +33,6 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/account/:path*", "/login"] };
+export const config = {
+  matcher: ["/account/:path*", "/login", "/messes/:path*", "/review"],
+};

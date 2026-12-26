@@ -137,6 +137,14 @@ function ReviewItem({ review }: { review: MyReview }) {
         <span className="text-soft">{text}</span>
       </p>
       {review.reason && <p>Reason: {review.reason}</p>}
+      {review.canFix && (
+        <p className="flex flex-wrap items-center gap-x-4">
+          <Link href={`/review?fix=${review.id}`} className={textLinkClass}>
+            Correct this review
+          </Link>
+          <span className="text-soft">You can do this once.</span>
+        </p>
+      )}
     </li>
   );
 }
