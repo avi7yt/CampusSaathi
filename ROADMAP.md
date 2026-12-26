@@ -213,8 +213,8 @@ Look at my project folder, tell me in a few lines what you found, then do PHASE 
 # Progress
 
 - [x] Phase 0: Setup
-- [ ] Phase 1: Design pieces and made-up data
-- [ ] Phase 2: Home and mess list
+- [x] Phase 1: Design pieces and made-up data
+- [ ] Phase 2: Home and mess list (built, except the "saved" filter)
 - [ ] Phase 3: Mess page
 - [ ] Phase 4: Review form with checks, still not saving to a database
 - [ ] Phase 5: Supabase
@@ -223,3 +223,5 @@ Look at my project folder, tell me in a few lines what you found, then do PHASE 
 - [ ] Phase 8: Admin panel
 - [ ] Phase 9: Quality check
 - [ ] Phase 10: Launch
+
+Design change, 26 December 2026: the colours and fonts in the DESIGN section above were replaced. Follow DESIGN.md instead. The other design rules still apply.

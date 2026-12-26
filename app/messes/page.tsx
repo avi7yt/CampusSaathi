@@ -1,0 +1,140 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { AddressSelect } from "@/components/address-select";
+import { buttonClass } from "@/components/button";
+import { Chip } from "@/components/chip";
+import { MessCard } from "@/components/mess-card";
+import { SearchForm } from "@/components/search-form";
+import { siteConfig } from "@/lib/config";
+import { getMesses } from "@/lib/data/messes";
+import type { MessFilters } from "@/lib/data/types";
+import { messesHref, priceSteps, readFilters } from "@/lib/filters";
+
+export const metadata: Metadata = {
+  title: `Messes near ${siteConfig.college.shortName}`,
+};
+
+const sorts: { value: MessFilters["sort"]; label: string }[] = [
+  { value: "nearest", label: "Nearest" },
+  { value: "rating", label: "Highest rated" },
+  { value: "price", label: "Lowest price" },
+];
+
+export default async function MessesPage({
+  searchParams,
+}: PageProps<"/messes">) {
+  const filters = readFilters(await searchParams);
+  const { sponsored, messes } = await getMesses(filters);
+  const all = [...sponsored, ...messes];
+
+  /** The same list with one thing changed. */
+  const change = (changes: Partial<MessFilters>) =>
+    messesHref(changes, filters);
+  const hasFilters = change({ sort: "nearest" }) !== "/messes";
+
+  const chips = [
+    {
+      label: "Pure veg",
+      selected: filters.food === "veg",
+      href: change({ food: filters.food === "veg" ? null : "veg" }),
+    },
+    {
+      label: "Non-veg available",
+      selected: filters.food === "nonveg",
+      href: change({ food: filters.food === "nonveg" ? null : "nonveg" }),
+    },
+    {
+      label: "Tiffin delivery",
+      selected: filters.tiffin,
+      href: change({ tiffin: !filters.tiffin }),
+    },
+    {
+      label: "Under 1 km",
+      selected: filters.near,
+      href: change({ near: !filters.near }),
+    },
+  ];
+
+  return (
+    <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-16">
+      <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+        <h1 className="text-3xl leading-tight">
+          Messes near {siteConfig.college.shortName}
+        </h1>
+        <div className="w-full md:max-w-md">
+          <SearchForm filters={filters} />
+        </div>
+      </div>
+
+      <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <ul
+          aria-label="Filters"
+          className="rail -mx-4 gap-2 px-4 py-1 lg:mx-0 lg:px-0"
+        >
+          {chips.map(({ label, ...chip }) => (
+            <li key={label} className="flex">
+              <Chip {...chip} keepScroll>
+                {label}
+              </Chip>
+            </li>
+          ))}
+        </ul>
+        <div className="flex gap-2 sm:gap-5">
+          <AddressSelect
+            label="Price"
+            value={String(filters.maxPrice ?? "any")}
+            options={[
+              { value: "any", label: "Any price", href: change({ maxPrice: null }) },
+              ...priceSteps.map((step) => ({
+                value: String(step),
+                label: `Up to ₹${step.toLocaleString("en-IN")}`,
+                href: change({ maxPrice: step }),
+              })),
+            ]}
+          />
+          <AddressSelect
+            label="Sort by"
+            value={filters.sort}
+            options={sorts.map((sort) => ({
+              ...sort,
+              href: change({ sort: sort.value }),
+            }))}
+          />
+        </div>
+      </div>
+
+      <div className="mt-6 flex min-h-11 flex-wrap items-center gap-x-4 border-t border-line pt-4">
+        <p role="status" className="text-soft">
+          {all.length} {all.length === 1 ? "mess" : "messes"}
+          {filters.query && ` for “${filters.query}”`}
+        </p>
+        {hasFilters && all.length > 0 && (
+          <Link
+            href="/messes"
+            className="flex min-h-11 items-center font-medium underline underline-offset-4"
+          >
+            Clear filters
+          </Link>
+        )}
+      </div>
+
+      {all.length > 0 ? (
+        <ul className="mt-4 grid gap-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
+          {all.map((mess) => (
+            <li key={mess.slug}>
+              <MessCard mess={mess} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="mt-6 flex flex-col items-start gap-3 rounded-3xl bg-haldi-soft p-8">
+          <h2 className="text-2xl">No mess matches this</h2>
+          <p>Try another dish, or remove the filters to see every mess.</p>
+          <Link href="/messes" className={`${buttonClass()} mt-2`}>
+            Clear filters
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}

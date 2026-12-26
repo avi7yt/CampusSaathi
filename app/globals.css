@@ -2,40 +2,52 @@
 
 /* All site colours live here. Change one and it changes everywhere. */
 :root {
-  --mint: #dcf2ea; /* page background */
-  --card: #ffffff;
-  --ink: #12302e; /* main text */
-  --soft: #4a6562; /* less important text */
-  --line: #bfddd4; /* borders */
-  --teal: #0b716c; /* buttons and selected items, with white text */
-  --star: #f0ae1f;
-  --down: #b2341f; /* rating went down */
-  --down-bg: #fdeae4;
+  --surface: #ffffff; /* page background and cards */
+  --wash: #f6f5f1; /* quiet grey areas, such as empty photos */
+  --ink: #1d1a14; /* main text and main buttons */
+  --soft: #5f5a4f; /* less important text */
+  --line: #e5e2d9; /* borders */
+  --haldi: #ffc629; /* the brand yellow, always with ink text on it */
+  --haldi-soft: #fff3cf;
+  --good: #1a7a3c; /* rating of 4 or more, with white text */
+  --okay: #7a6400; /* rating of 3 to 3.9, with white text */
+  --down: #b3261e; /* rating went down, or is under 3 */
+  --down-bg: #fdecea;
   --up: #17713f; /* rating went up */
-  --up-bg: #e2f6e9;
+  --up-bg: #e6f5eb;
 }
 
-/* This turns the values above into Tailwind classes, such as bg-mint or text-ink. */
+/* This turns the values above into Tailwind classes, such as bg-haldi or text-ink. */
 @theme inline {
-  --color-mint: var(--mint);
-  --color-card: var(--card);
+  --color-surface: var(--surface);
+  --color-wash: var(--wash);
   --color-ink: var(--ink);
   --color-soft: var(--soft);
   --color-line: var(--line);
-  --color-teal: var(--teal);
-  --color-star: var(--star);
+  --color-haldi: var(--haldi);
+  --color-haldi-soft: var(--haldi-soft);
+  --color-good: var(--good);
+  --color-okay: var(--okay);
   --color-down: var(--down);
   --color-down-bg: var(--down-bg);
   --color-up: var(--up);
   --color-up-bg: var(--up-bg);
 
-  --font-sans: var(--font-mukta), system-ui, sans-serif;
-  --font-heading: var(--font-baloo), system-ui, sans-serif;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+  /* One curve and one short time for every hover and press. */
+  --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: var(--ease-quiet);
+  --default-transition-duration: 150ms;
 }
 
 @layer base {
+  html {
+    accent-color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
-    background: var(--mint);
+    background: var(--surface);
     color: var(--ink);
     font-size: 1rem;
   }
@@ -43,13 +55,44 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-baloo), system-ui, sans-serif;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--haldi);
+    color: var(--ink);
+  }
+
+  /* Stop the page behind an open dialog from scrolling. */
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   /* A clear outline for people who use the keyboard. */
   :focus-visible {
-    outline: 3px solid var(--teal);
+    outline: 3px solid var(--ink);
     outline-offset: 2px;
+  }
+}
+
+/* A row that scrolls sideways on a phone, without a visible scrollbar. */
+@utility rail {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* The big thali turns into place once, when the home page opens. */
+@utility animate-serve {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: serve 700ms var(--ease-quiet) both;
+  }
+}
+
+@keyframes serve {
+  from {
+    transform: rotate(-10deg);
   }
 }
