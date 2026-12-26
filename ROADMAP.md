@@ -218,7 +218,7 @@ Look at my project folder, tell me in a few lines what you found, then do PHASE 
 - [ ] Phase 3: Mess page (built, waiting for your check)
 - [ ] Phase 4: Review form with checks, still not saving to a database (built, waiting for your check)
 - [ ] Phase 5: Supabase (built and connected, waiting for your check)
-- [ ] Phase 6: Google login and account (code built and tested, waiting for Google setup)
+- [x] Phase 6: Google login and account
 - [ ] Phase 7: Real reviews, proof upload, saved messes, contact buttons and price reports
 - [ ] Phase 8: Admin panel
 - [ ] Phase 9: Quality check
